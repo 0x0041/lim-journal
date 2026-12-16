@@ -1,0 +1,21 @@
+name: lim-journal
+label: Turn Journal
+kind: standalone
+version: "0.1.0"
+description: "Automatic turn log in a daily note: every finished turn is appended to the day file of the configured vault folder with time, session, what was asked, what was answered and which tools ran. Secrets are masked before anything leaves Hermes. The plugin is hook-only and registers no tools."
+author: "lim-journal contributors"
+license: MIT
+requires_hermes: ">=0.23.0"
+provides_hooks:
+  - on_tool_start
+  - post_llm_call
+  - on_session_end
+config_schema:
+  vault_path:
+    type: str
+    description: "Absolute path of the folder where the day files live (an Obsidian vault or any other folder). ~ is allowed."
+    required: true
+  folder:
+    type: str
+    description: "Folder inside the vault where the day files live."
+    default: "journal"
